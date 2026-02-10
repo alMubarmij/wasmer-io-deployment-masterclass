@@ -77,7 +77,12 @@ function updateWranglerJsonc() {
 }
 
 function runSetupCommands() {
-    const commands = [];
+    const commands = [
+    "bun add react-syntax-highlighter@^15.5.0",
+    "bun add fuse.js@^7.0.0",
+    "bun add vite-plugin-pwa@^0.19.0",
+    "bun add react-helmet-async@^2.0.0"
+];
     
     if (commands.length === 0) {
         console.log('⊘ No setup commands to run');
