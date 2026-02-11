@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Menu, X, ChevronUp, Moon, Sun, Github } from 'lucide-react';
+import { Search, Menu, X, ChevronUp, Moon, Sun, Github, Globe } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/button';
@@ -53,7 +53,7 @@ export function RtlLayout({ children }: RtlLayoutProps) {
   return (
     <div className="min-h-screen bg-background font-sans text-foreground selection:bg-primary/20 selection:text-primary" dir="rtl">
       {/* Header */}
-      <header 
+      <header
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent",
           isScrolled ? "bg-background/80 backdrop-blur-md border-border shadow-sm" : "bg-transparent"
@@ -83,9 +83,9 @@ export function RtlLayout({ children }: RtlLayoutProps) {
                 <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
                   <Search className="h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
                 </div>
-                <Input 
-                  type="text" 
-                  placeholder="بحث..." 
+                <Input
+                  type="text"
+                  placeholder="بحث..."
                   className="pr-10 w-64 bg-secondary/50 border-transparent focus:bg-background focus:border-primary transition-all"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -93,14 +93,14 @@ export function RtlLayout({ children }: RtlLayoutProps) {
                 {/* Search Results Dropdown */}
                 <AnimatePresence>
                   {searchResults.length > 0 && (
-                    <motion.div 
+                    <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
                       className="absolute top-full left-0 right-0 mt-2 bg-card border border-border rounded-lg shadow-xl overflow-hidden z-50 max-h-80 overflow-y-auto"
                     >
                       {searchResults.map((result: any) => (
-                        <div 
+                        <div
                           key={result.item.id}
                           onClick={() => scrollToSection(result.item.id)}
                           className="p-3 hover:bg-accent cursor-pointer border-b border-border/50 last:border-0"
@@ -129,16 +129,16 @@ export function RtlLayout({ children }: RtlLayoutProps) {
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden fixed top-16 left-0 right-0 bg-background border-b border-border z-40 shadow-lg"
           >
             <div className="p-4 space-y-4">
-              <Input 
-                type="text" 
-                placeholder="بحث عن موضوع..." 
+              <Input
+                type="text"
+                placeholder="بحث عن ��وضوع..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full"
@@ -146,7 +146,7 @@ export function RtlLayout({ children }: RtlLayoutProps) {
               {searchResults.length > 0 && (
                  <div className="bg-card border border-border rounded-lg max-h-40 overflow-y-auto">
                     {searchResults.map((result: any) => (
-                      <div 
+                      <div
                         key={result.item.id}
                         onClick={() => scrollToSection(result.item.id)}
                         className="p-3 hover:bg-accent cursor-pointer border-b border-border/50"
@@ -185,7 +185,7 @@ export function RtlLayout({ children }: RtlLayoutProps) {
             <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Globe size={20} /></a>
           </div>
           <p className="text-sm text-muted-foreground">
-            Built with ❤️ by Aurelia | Your AI Co-founder
+            Built with ��️ by Aurelia | Your AI Co-founder
           </p>
         </div>
       </footer>

@@ -7,6 +7,7 @@ import { CodeBlock } from '@/components/ui/CodeBlock';
 import { FrameworkCard } from '@/components/ui/FrameworkCard';
 import { cliGuide, frameworks, troubleshooting, FrameworkGuide } from '@/data/content';
 import { RtlLayout } from '@/components/layout/RtlLayout';
+import { cn } from '@/lib/utils';
 export function HomePage() {
   const [selectedFramework, setSelectedFramework] = useState<FrameworkGuide | null>(null);
   const containerVariants = {
@@ -42,7 +43,7 @@ export function HomePage() {
                 انشر تطبيقاتك على <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-purple-600">Wasmer Edge</span>
               </h1>
               <p className="text-lg md:text-xl text-muted-foreground mb-10 leading-relaxed font-sans">
-                ��علم كيفية نشر المواقع الساكنة والديناميكية، من WordPress إلى Next.js، باستخدام سطر الأوامر. دليل خطوة بخطوة للمطورين العرب.
+                تعلم كيفية نشر المواقع الساكنة والديناميكية، من WordPress إلى Next.js، باستخدام سطر الأوامر. دليل خطوة بخطوة للمطورين العرب.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" className="text-lg px-8 py-6 rounded-full shadow-glow hover:scale-105 transition-transform" onClick={() => document.getElementById('cli-guide')?.scrollIntoView({ behavior: 'smooth' })}>
@@ -67,7 +68,7 @@ export function HomePage() {
           </div>
           <div className="space-y-12">
             {cliGuide.map((step, index) => (
-              <motion.div 
+              <motion.div
                 key={step.id}
                 initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
@@ -98,9 +99,9 @@ export function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-heading font-bold mb-4">أطر العمل المدعومة</h2>
-            <p className="text-muted-foreground">اختر إطار العمل المفضل لديك وابدأ النشر في دقائق.</p>
+            <p className="text-muted-foreground">اختر ��طار العمل المفضل لديك وابدأ النشر في دقائق.</p>
           </div>
-          <motion.div 
+          <motion.div
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
@@ -109,9 +110,9 @@ export function HomePage() {
           >
             {frameworks.map((framework) => (
               <motion.div key={framework.id} variants={itemVariants}>
-                <FrameworkCard 
-                  framework={framework} 
-                  onClick={setSelectedFramework} 
+                <FrameworkCard
+                  framework={framework}
+                  onClick={setSelectedFramework}
                 />
               </motion.div>
             ))}
@@ -127,7 +128,7 @@ export function HomePage() {
           </div>
           <div className="grid gap-6">
             {troubleshooting.map((item) => (
-              <motion.div 
+              <motion.div
                 key={item.id}
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
